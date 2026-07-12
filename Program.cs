@@ -1,5 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using ServiceRequestApi.Data;
+using ServiceRequestApi.Repositories;
+using ServiceRequestApi.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -20,6 +22,14 @@ builder.Services.AddDbContext<ServiceRequestDbContext>(options =>
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
+
+builder.Services.AddScoped<
+    IServiceRequestRepository,
+    ServiceRequestRepository>();
+
+builder.Services.AddScoped<
+    IServiceRequestService,
+    ServiceRequestService>();
 
 var app = builder.Build();
 
