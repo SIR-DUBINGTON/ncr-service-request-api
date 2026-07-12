@@ -50,6 +50,24 @@ namespace ServiceRequestApi.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Customers", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Address = "1 Example Street, Dundee",
+                            Email = "support@dundeeretail.example",
+                            Name = "Dundee Retail Services",
+                            PhoneNumber = "01382 555001"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Address = "10 Example Square, Edinburgh",
+                            Email = "facilities@caledoniabank.example",
+                            Name = "Caledonia Banking Group",
+                            PhoneNumber = "0131 555002"
+                        });
                 });
 
             modelBuilder.Entity("ServiceRequestApi.Models.ServiceRequest", b =>
@@ -73,6 +91,26 @@ namespace ServiceRequestApi.Migrations
                     b.HasIndex("CustomerId");
 
                     b.ToTable("ServiceRequests", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            CustomerId = 1,
+                            Description = "Investigate and repair a cash dispenser that is failing to dispense notes."
+                        },
+                        new
+                        {
+                            Id = 2,
+                            CustomerId = 1,
+                            Description = "Replace the damaged customer display and verify normal operation."
+                        },
+                        new
+                        {
+                            Id = 3,
+                            CustomerId = 2,
+                            Description = "Inspect an intermittent card reader fault and provide a diagnostic report."
+                        });
                 });
 
             modelBuilder.Entity("ServiceRequestApi.Models.ServiceRequest", b =>
