@@ -46,4 +46,12 @@ app.UseAuthorization();
 
 app.MapControllers();
 
+using (var scope = app.Services.CreateScope())
+{
+    var dbContext = scope.ServiceProvider
+        .GetRequiredService<ServiceRequestDbContext>();
+
+    await dbContext.Database.MigrateAsync();
+}
+
 app.Run();
