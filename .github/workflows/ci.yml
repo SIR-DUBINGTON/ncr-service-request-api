@@ -1,0 +1,56 @@
+﻿name: Continuous Integration
+
+on:
+  push:
+    branches:
+      - master
+
+  pull_request:
+    branches:
+      - master
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-test-and-validate:
+    name: Build, test and validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Restore dependencies
+        run: dotnet restore ServiceRequestApi.sln
+
+      - name: Build solution
+        run: >
+          dotnet build ServiceRequestApi.sln
+          --configuration Release
+          --no-restore
+
+      - name: Run automated tests
+        run: >
+          dotnet test ServiceRequestApi.sln
+          --configuration Release
+          --no-build
+          --verbosity normal
+
+      - name: Validate Docker Compose configuration
+        run: docker compose config
+
+      - name: Build API Docker image
+        run: >
+          docker build
+          --file Dockerfile
+          --tag service-request-api:ci
+          .
