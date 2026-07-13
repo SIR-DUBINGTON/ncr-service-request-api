@@ -1,5 +1,7 @@
 # Service Request API
 
+[![Continuous Integration](https://github.com/SIR-DUBINGTON/ncr-service-request-api/actions/workflows/ci.yml/badge.svg)](https://github.com/SIR-DUBINGTON/ncr-service-request-api/actions/workflows/ci.yml)
+
 A containerized ASP.NET Core Web API that retrieves service requests from a MySQL database using their unique ID.
 
 This project was created as a technical exercise for NCR. It prioritizes clear architecture, reproducible local deployment, appropriate HTTP behaviour, automated testing, and close adherence to the requested scope.
