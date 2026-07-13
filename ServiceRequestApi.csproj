@@ -24,4 +24,10 @@
     <PackageReference Include="Swashbuckle.AspNetCore" Version="7.3.0" />
   </ItemGroup>
 
+	<ItemGroup>
+		<Compile Remove="ServiceRequestApi.Tests/**/*.cs" />
+		<Content Remove="ServiceRequestApi.Tests/**" />
+		<EmbeddedResource Remove="ServiceRequestApi.Tests/**" />
+		<None Remove="ServiceRequestApi.Tests/**" />
+	</ItemGroup>
 </Project>
